@@ -35,6 +35,12 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 0,
     },
+    // Show push notifications even while the app is open. Registration and
+    // tap handling live in the website (eklo-application's
+    // AppPushRegistration), which reaches this plugin through the bridge.
+    PushNotifications: {
+      presentationOptions: ["badge", "sound", "alert"],
+    },
   },
 };
 

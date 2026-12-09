@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- eklo brand green, same as the web app's brand color. Used to tint
+         push notifications, see AndroidManifest.xml. -->
+    <color name="eklo_green">#1FB273</color>
+</resources>

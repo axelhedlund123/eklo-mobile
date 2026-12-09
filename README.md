@@ -46,7 +46,7 @@ npx capacitor-assets generate --android --iconBackgroundColor "#1fb173" --iconBa
       new personal developer accounts before production)
 - [ ] Play listing: screenshots, feature graphic, description, Data
       safety form, content rating
-- [ ] Push notifications (needs a Firebase project + `google-services.json`)
+- [x] Push notifications on Android: Firebase project eklo-d0a61 (`android/app/google-services.json`, gitignored), sent via Courier. Registration/tap handling live in the web app (`AppPushRegistration`).
 - [x] Google sign-in via system browser + `se.eklo.app://auth` link back into the app
 - [ ] iOS: Apple Developer account, cloud macOS build (e.g. Codemagic)
 

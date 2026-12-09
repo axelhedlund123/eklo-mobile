@@ -28,6 +28,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Push notifications (Firebase Cloud Messaging): the white sprout
+             in the status bar, tinted eklo green. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_eklo" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/eklo_green" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -40,4 +49,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: required for the push plugin's permission prompt. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

@@ -146,10 +146,11 @@ they receive the customer's name, contact details and order.
 | **Photos and videos → Photos** | Yes | No | No | Optional | App functionality *(profile picture, producers' product photos)* |
 | **App activity → App interactions** | Yes | No | No | Required (automatic) | Analytics *(anonymous page-view statistics)* |
 | **App activity → Other user-generated content** | Yes | No | No | Optional | App functionality *(product and store reviews)* |
+| **Device or other IDs** | Yes | No | No | Optional | App functionality *(Firebase push token, only if the user allows notifications; removed on sign-out)* |
 
 **Not collected:** precise location, contacts, calendar, files and docs,
 audio, health and fitness, web browsing history, installed apps, app
-info and performance (crash logs, diagnostics), device or other IDs.
+info and performance (crash logs, diagnostics).
 
 ---
 
@@ -172,6 +173,5 @@ goods through Stripe isn't a "financial feature" in Play's sense.)
 
 | When this happens | Update this |
 |---|---|
-| Push notifications are added (Firebase) | Data safety: add **Device or other IDs** (collected, not shared, App functionality). Privacy policy: add Firebase/Google as a provider. |
 | Sign in with Apple is added (iOS) | Data safety: add it to the account-creation methods. Privacy policy: add Apple. |
 | Crash reporting or analytics SDKs are added | Data safety: **App info and performance**. |

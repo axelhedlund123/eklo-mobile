@@ -41,7 +41,7 @@ npx capacitor-assets generate --android --iconBackgroundColor "#1fb173" --iconBa
 - [x] iOS native project scaffolded (`ios/`) -- not built yet
 - [x] App icon + splash screen
 - [x] Android build tooling on this machine (JDK 21 + Android SDK 36)
-- [x] Upload keystore + signed release build (`.aab`) -- `cd android; .gradlew.bat bundleRelease`
+- [x] Upload keystore + signed release build (`.aab`) -- `cd android; .\gradlew.bat bundleRelease`
 - [ ] Google Play: closed test with 12+ testers for 14 days (required for
       new personal developer accounts before production)
 - [ ] Play listing: screenshots, feature graphic, description, Data

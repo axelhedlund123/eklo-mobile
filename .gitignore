@@ -27,3 +27,6 @@ ios/DerivedData/
 *.keystore
 keystore.properties
 android/app/google-services.json
+
+# Built app bundle copied in for the Play folder -- build output, not source
+store/play/1-app-bundle/*.aab

@@ -32,7 +32,7 @@ size with:
 npx capacitor-assets generate --android --iconBackgroundColor "#1fb173" --iconBackgroundColorDark "#1fb173" --splashBackgroundColor "#1fb173" --splashBackgroundColorDark "#1fb173"
 ```
 
-`store/play/` holds Play Store listing graphics (512px icon, ...).
+`store/play/` holds everything for the Google Play listing (texts, graphics, Data safety answers, closed-test guide) -- start with `store/play/START HÄR.md`. The built `.aab` itself is not committed.
 
 ## Status
 

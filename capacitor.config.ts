@@ -19,7 +19,8 @@ const config: CapacitorConfig = {
   appendUserAgent: "ekloApp/1.0",
 
   server: {
-    url: "https://eklo.se",
+    // www.eklo.se is the canonical host (eklo.se redirects to it).
+    url: "https://www.eklo.se",
     cleartext: false,
     androidScheme: "https",
     // Navigation to any host other than server.url's opens in the external

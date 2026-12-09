@@ -16,7 +16,7 @@ The first version of eklo! Find a pickup place near you, buy straight from local
 
 ## The file
 
-`app-release.aab` in this folder, built 9 December 2026:
+`app-release.aab` in this folder, built 9 December 2026 (loads https://www.eklo.se):
 
 | | |
 |---|---|

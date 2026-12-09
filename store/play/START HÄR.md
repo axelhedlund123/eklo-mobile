@@ -15,22 +15,27 @@ asks for it. Each step says which file in this folder to use.
 
 ## Before you start: check these off
 
-- [ ] **eklo.se is live** and connected in Vercel. The app loads that
-      site; without it the app only shows "Ingen anslutning".
+- [x] **eklo.se is live** (it redirects to www.eklo.se, which the app
+      loads directly).
+- [ ] **`sandbox` is merged into `main`**, so production (www.eklo.se)
+      gets the privacy page, the delete-account page, the account
+      deletion fix and in-app Google sign-in. Until then they only exist
+      on the demo site.
 - [ ] **https://eklo.se/privacy** and **https://eklo.se/delete-account**
-      open in a browser. (Both are already built; they go live with eklo.se.)
+      open in a browser (after the merge above).
 - [ ] **Google sign-in:** in Google Cloud Console → APIs & Services →
       Credentials → your OAuth client, add
-      `https://eklo.se/api/auth/google/callback` as an authorized redirect URI.
+      `https://www.eklo.se/api/auth/google/callback` as an authorized
+      redirect URI (with **www**, the host the site actually runs on).
 - [ ] **Reviewer account:** create a customer account on eklo.se for
       Google's reviewers (see `4-app-content/app-content-answers.md` → App access).
 - [ ] **The upload key is backed up.** `C:\Users\axelh\eklo-signing\`
       (both files) in a password manager or private cloud drive. It is
       deliberately **not** in this folder.
-- [ ] **Vercel: the demo→live link.** In the *sandbox* project's
-      environment variables (Preview), set
-      `PEER_ENV_URL=https://eklo.se`, then redeploy. (In *Production*,
-      `PEER_ENV_URL` should be the demo site's URL.)
+- [ ] **Vercel: the demo→live link.** `PEER_ENV_URL` must be
+      `https://www.eklo.se` in whichever environment serves
+      eklo-demo.vercel.app, then redeploy *that* deployment. Check: sign
+      in on the demo site, open the account menu, and hover "Gå till live".
 
 ---
 

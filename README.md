@@ -36,9 +36,9 @@ npx capacitor-assets generate --android --iconBackgroundColor "#1fb173" --iconBa
 
 ## Status
 
-- [x] Capacitor core + config, pointing at `https://eklo.se`
+- [x] Capacitor core + config, pointing at `https://www.eklo.se`
 - [x] Android native project (`android/`), targets API 36
-- [x] iOS native project scaffolded (`ios/`) -- not built yet
+- [x] iOS native project (`ios/`): bundle ID se.eklo.app, icons, `se.eklo.app://` URL scheme -- not built yet (needs Apple account + cloud Mac build)
 - [x] App icon + splash screen
 - [x] Android build tooling on this machine (JDK 21 + Android SDK 36)
 - [x] Upload keystore + signed release build (`.aab`) -- `cd android; .\gradlew.bat bundleRelease`
@@ -64,3 +64,14 @@ It has its own build/release lifecycle (store review cycles, native
 signing, its own version numbers) that has nothing to do with the web
 app's `sandbox`/`main` branches, and nothing here touches the web app's
 code or database.
+
+## iOS: still to do (needs the Apple Developer account)
+
+- Handle `se.eklo.app://auth` in `AppDelegate.swift` the same way
+  Android's `MainActivity` does (load `/api/auth/app-session?...`).
+- Sign in with Apple -- required by App Store rules because the app
+  offers Google sign-in (needs an Apple Services ID + web-side flow).
+- Push notifications: enable the Push capability, upload an APNs key to
+  Firebase.
+- Cloud macOS build + signing (e.g. Codemagic with an App Store Connect
+  API key), App Store Connect listing, iPhone screenshots.

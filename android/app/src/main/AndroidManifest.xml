@@ -18,6 +18,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- se.eklo.app://auth?token=... : the browser hands a finished
+                 Google sign-in back to the app (see MainActivity). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="se.eklo.app" android:host="auth" />
+            </intent-filter>
         </activity>
 
         <provider

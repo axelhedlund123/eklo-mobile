@@ -1,4 +1,4 @@
-package se.ekloapp.app;
+package se.eklo.app;
 
 import com.getcapacitor.BridgeActivity;
 

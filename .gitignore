@@ -19,3 +19,11 @@ ios/DerivedData/
 *.xcuserstate
 
 .DS_Store
+
+# Signing secrets -- never commit. Keep the upload keystore backed up
+# somewhere safe outside this repo; losing it means asking Google to
+# reset the upload key.
+*.jks
+*.keystore
+keystore.properties
+android/app/google-services.json

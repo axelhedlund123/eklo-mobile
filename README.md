@@ -1,53 +1,54 @@
 # eklo-mobile
 
-A thin native shell around the live production site (`https://ekloapp.se`),
-built with [Capacitor](https://capacitorjs.com/). This is **not** a second
-copy of the app -- `capacitor.config.ts`'s `server.url` points the WebView
-straight at production, so eklo-application stays the one place the real
-UI/logic/backend lives. The `android/` and `ios/` folders here are just the
+A thin native shell around the live site (`https://eklo.se`), built with
+[Capacitor](https://capacitorjs.com/) 8. This is **not** a second copy of
+the app -- `capacitor.config.ts`'s `server.url` points the WebView straight
+at the live site, so `eklo-application` stays the one place the real
+UI/logic/backend lives. The `android/` and `ios/` folders are just the
 native wrapper (app icon, splash screen, push notifications, status bar)
-that lets that same site be listed on the Play Store and App Store.
+that lets that same site be listed on Google Play and the App Store.
 
-`appId` is currently `se.ekloapp.app` (reverse-DNS of `ekloapp.se`) --
-easy to change now, much harder once either store listing exists, so worth
-confirming before the first submission.
+**App ID: `se.eklo.app`** -- permanent once uploaded to either store.
+Never change it after the first upload.
+
+## How it behaves
+
+- Loads `https://eklo.se`. Links to `eklo.se` / `www.eklo.se` stay in the
+  app; any other host opens in the external browser.
+- If the site can't load (no internet), it shows `www/index.html`
+  (`server.errorPath`), a small "Ingen anslutning" page with a retry button.
+- Appends `ekloApp/1.0` to the WebView's user agent, so the website can
+  detect it's running inside the app (needed for Google sign-in, which
+  Google blocks inside embedded WebViews).
+
+## Icons and splash
+
+Sources live in `assets/` (generated from `eklo-application`'s
+`public/eklo-logo.png`, a 512px image, so slightly soft at the largest
+sizes -- swap in a 1024px+ original when one exists). Regenerate every
+size with:
+
+```
+npx capacitor-assets generate --android --iconBackgroundColor "#1fb173" --iconBackgroundColorDark "#1fb173" --splashBackgroundColor "#1fb173" --splashBackgroundColorDark "#1fb173"
+```
+
+`store/play/` holds Play Store listing graphics (512px icon, ...).
 
 ## Status
 
-- [x] Capacitor core + config, pointing at production
-- [x] Android native project scaffolded (`android/`)
-- [x] iOS native project scaffolded (`ios/`)
-- [ ] Real app icon + splash screen (currently using eklo-se's small
-      favicon-sized PNGs as placeholders -- need a 1024x1024 source icon
-      and a splash image; `@capacitor/assets` can generate every
-      size/density from those two once they exist)
-- [ ] Android signing keystore + a debug build actually run on a device/
-      emulator
-- [ ] iOS build (needs a Mac -- see below)
-- [ ] Apple Developer Program enrollment ($99/yr)
-- [ ] Google Play Console account ($25 one-time)
-- [ ] Store listings: screenshots, description, privacy policy URL,
-      support URL, content rating questionnaire
-- [ ] Push notification backend wiring (APNs/FCM credentials), if wanted
-      for v1 -- the plugin is installed but unconfigured
-
-## The Mac problem
-
-Building, signing, and archiving the iOS app requires Xcode, which only
-runs on macOS. This machine is Windows, so iOS can't be built or tested
-locally. Options, roughly cheapest/simplest first:
-
-1. **Cloud CI with Mac runners** -- e.g. Codemagic (has a free tier aimed
-   at exactly this: Capacitor/Ionic apps, handles iOS code signing without
-   ever needing your own Mac) or GitHub Actions' `macos-latest` runner.
-2. **Rent a Mac in the cloud** -- e.g. MacStadium, MacinCloud -- full
-   remote Xcode access.
-3. **Borrow/buy a Mac** -- most control, but a real cost if you don't
-   already have access to one.
-
-Android has no such restriction -- `android/` can be opened in Android
-Studio (or built from the command line with Gradle) on this machine once
-Android Studio / the Android SDK is installed.
+- [x] Capacitor core + config, pointing at `https://eklo.se`
+- [x] Android native project (`android/`), targets API 36
+- [x] iOS native project scaffolded (`ios/`) -- not built yet
+- [x] App icon + splash screen
+- [ ] Android build tooling on this machine (JDK + Android SDK)
+- [ ] Upload keystore + signed release build (`.aab`)
+- [ ] Google Play: closed test with 12+ testers for 14 days (required for
+      new personal developer accounts before production)
+- [ ] Play listing: screenshots, feature graphic, description, Data
+      safety form, content rating
+- [ ] Push notifications (needs a Firebase project + `google-services.json`)
+- [ ] Google sign-in via system browser + deep link back into the app
+- [ ] iOS: Apple Developer account, cloud macOS build (e.g. Codemagic)
 
 ## Commands
 
@@ -57,10 +58,9 @@ npm run open:android  # open the Android project in Android Studio
 npm run open:ios      # open the iOS project in Xcode (macOS only)
 ```
 
-## Why a separate project
+## Why a separate repo
 
-Kept entirely separate from the `eklo-application` repo (same reasoning as
-`eklo-launch`): it has its own build/release lifecycle (app store review
-cycles, native signing, separate version numbers from the web app) that
-has nothing to do with `sandbox`/`main` there, and nothing here ever
-touches the live web app's code or database.
+It has its own build/release lifecycle (store review cycles, native
+signing, its own version numbers) that has nothing to do with the web
+app's `sandbox`/`main` branches, and nothing here touches the web app's
+code or database.
